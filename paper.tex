@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.06in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\uc}{c_{\rm UC}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Equal-fibre lifts of union-closed families\\with prescribed traces}
+\author{Project Zeta}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\F$ be a finite union-closed family, let $U$ be a finite set of
+marked labels, and let $\HH$ be another finite union-closed family.
+We construct a finite union-closed lift of $\F$ with a union-preserving
+surjection whose fibres have equal size. The lift retains the joint law
+on $U$ under uniform sampling and retains exactly the members contained
+in $U$. Every point outside $U$ has frequency at most the greatest
+frequency in $\HH$ plus an arbitrarily small prescribed error.
+Consequently, among families containing a prescribed configuration,
+the infimum of the greatest frequency is the maximum of the universal
+infimum and the local infimum on the prescribed support.
+\end{abstract}
+
+\section{Marked coordinates and extensions}
+All ground sets are finite. A family is union-closed if it contains
+$A\cup B$ for every two of its members. We allow the empty set as a
+member and require a nonempty support $\supp\F=\bigcup_{A\in\F}A$.
+For a uniform member $X$ put
+\[
+ p_x(\F)=\Pr(x\in X),\quad p_U(\F)=\max_{x\in U}p_x(\F),
+ \qquad p(\F)=p_{\supp\F}(\F).
+\]
+Use zero for the maximum over no labels. The universal infimum
+$\uc=\inf_{\F}p(\F)$ ranges over all these families. Frankl's
+union-closed sets conjecture asserts $\uc=1/2$.
+
+If a coordinate is replaced by several new coordinates, uniform
+sampling in the resulting family can change the probabilities of the
+old rows. Gowers identified this multiplicity issue for products of
+blocks over an activation pattern. Fritz described projections of
+semilattice fibre constructions and products over partial sections
+\cite{polymath1,polymath2}. Here we want to keep several coordinates
+pointwise, preserve their joint distribution exactly, and control every
+other coordinate by a template chosen independently of the original family.
+
+\begin{theorem}[Equal-fibre lift]\label{lift}
+Let $\F,\HH$ be finite union-closed families of nonempty support.
+Let $U$ be any finite set of labels and $\varepsilon>0$. There are a
+finite union-closed family $\G$ of nonempty support, a surjection
+$\pi:\G\to\F$ preserving binary unions, and a positive integer $L$ such that
+\begin{align}
+ |\pi^{-1}(A)|&=L &&(A\in\F),\label{size}\\
+ B\cap U&=\pi(B)\cap U &&(B\in\G),\label{trace}\\
+ \G\cap 2^U&=\F\cap 2^U,\label{pure}\\
+ p_x(\G)&\le p(\HH)+\varepsilon &&(x\notin U).\label{cost}
+\end{align}
+Consequently every event determined by the marked trace has exactly
+the same probability in the two uniform families.
+\end{theorem}
+
+The equalities \eqref{trace} and \eqref{pure} have different uses.
+A prescribed row $C\subseteq U$ can occur as a trace of a row with
+external elements. To force $C$ itself to belong to the new family one
+needs \eqref{pure}. The construction gives both equalities even when
+the original external coordinates are strongly correlated with the marks.
+
+\section{Two equally large encoding layers}
+On disjoint labelled copies, powers of a family mean Cartesian products
+of row choices, represented by their unions. For a product of $s$
+copies of an $m$-row family, the product has $m^s$ members and the
+frequency of any point in any copy is its frequency in the factor.
+
+\begin{lemma}\label{gadget}
+For every template $\HH$ and tolerance $\varepsilon$ as in
+Theorem~\ref{lift}, there exist disjoint finite families $L_0,L_1$ on
+one finite set of coordinates, of the same positive size, such that
+$\varnothing\in L_0$ and
+\[
+ X\in L_i,\ Y\in L_j\quad\Longrightarrow\quad X\cup Y\in L_{\max(i,j)}.
+\]
+Within each layer, with its own uniform law, every coordinate has
+frequency at most $p(\HH)+\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+Adjoin $\varnothing$ to $\HH$ if necessary. This leaves every point's
+count unchanged and can only decrease its frequency. The resulting
+family $H$ has $m\ge2$ members. Choose a power $D=H^s$ of size
+$M=m^s$ with $2/M\le\varepsilon$. Form $K$ by retaining $D$ and
+adjoining the single new row $\supp D\cup\{\ast\}$ with a fresh
+marker. The new row absorbs every old row under union. This marked-top
+operation also occurs in Peng's regularization construction
+\cite[Appendix E]{peng}.
+
+Choose $t\ge1$ such that
+$(1+1/M)^{t-1}\le2\le(1+1/M)^t$. In $K^t$ take $L_0=D^t$,
+the layer of words without markers. The complement $W=K^t\setminus L_0$
+contains at least $M^t$ words. It is an upper set in $K^t$ under
+inclusion. Order $W$ by decreasing cardinality, breaking ties arbitrarily,
+and take its first $M^t$ words for $L_1$. Every strict superset in $K^t$
+of a retained word occurs earlier in this order. Thus $L_1$ absorbs
+union with every word of $K^t$, and $L_0$ is union-closed. The all-empty
+word lies in $L_0$.
+
+Fix a point in one copy of $K$. Let $a$ be its count in $D$, with
+$a=0$ for a marker. Its count in $K$ is at most $a+1$, so its count
+in $L_1\subseteq W$ is bounded above by
+\[
+ (a+1)(M+1)^{t-1}-aM^{t-1}
+ \ \le\ (a+2)M^{t-1}.
+\]
+Dividing by $M^t$ gives at most $a/M+2/M$. The ratio $a/M$ is the
+frequency in $L_0$ and is at most $p(\HH)$. All choices of points
+satisfy the same estimate.
+\end{proof}
+
+\section{Assembly and the optimum}
+\begin{proof}[Proof of Theorem~\ref{lift}]
+Put $E=\supp\F\setminus U$. Give every $e\in E$ a private copy of
+the ground set of Lemma~\ref{gadget}, disjoint from $U$ and from the
+other copies. Over each $A\in\F$ take all rows formed from $A\cap U$
+and one row in each block $e$, using layer $L_1$ when $e\in A$ and
+layer $L_0$ otherwise. The original marked trace and the layer in each
+block recover $A$. This defines $\pi$ and gives exactly
+$|L_0|^{|E|}$ rows over each $A$, including the case $E=\varnothing$.
+Blockwise union has the layer required by $A\cup A'$, so the lift is
+union-closed and $\pi$ preserves unions.
+
+A lifted row contained in $U$ has an empty word in every block. All
+of its blocks are low, and the row equals its decoded member of $\F$.
+Conversely any old member contained in $U$ lifts to itself using the
+empty low words. Nonempty support follows as well. If the lifted
+family had only the empty row, surjectivity and \eqref{pure} would
+force the original family to consist only of the empty row.
+
+Under uniform sampling conditional on an original row, every block
+is uniform on its chosen layer. Averaging the two layer bounds over
+the original row gives \eqref{cost}. For any event defined on marked
+traces, its count and the total row count are multiplied by the same
+positive integer in \eqref{size}. This proves the assertion about its
+probability.
+\end{proof}
+
+For a finite prescribed collection $\CC$ of nonempty support
+$U=\bigcup\CC$, take all finite union-closed extensions $\F\supseteq\CC$.
+Here each prescribed set retains its original labels, and additional
+labels are allowed without a size bound. Define
+\[
+ c_{\rm loc}(\CC)=\inf_{\F\supseteq\CC}p_U(\F),\qquad
+ c_{\rm ext}(\CC)=\inf_{\F\supseteq\CC}p(\F).
+\]
+The collection $\CC$ need not itself be union-closed. The powerset of
+$U$ is an admissible extension.
+
+\begin{theorem}\label{config}
+For every such $\CC$,
+\[
+ c_{\rm ext}(\CC)=\max\{\uc,c_{\rm loc}(\CC)\}.
+\]
+\end{theorem}
+\begin{proof}
+Every admissible peak is at least each of the two infima on the right.
+Let $z$ strictly exceed their maximum. Choose an extension $\F$ with
+$p_U(\F)<z$ and a template $\HH$ with $p(\HH)<z$. Apply
+Theorem~\ref{lift} with $0<\varepsilon<z-p(\HH)$. Every prescribed
+member survives by \eqref{pure}. Each marked frequency is the same as
+before, and each external frequency is below $z$. The resulting peak
+is below $z$. Taking $z$ down to the maximum proves the equality.
+\end{proof}
+
+\input{trace-result}
+
+\section{Scope and prior work}
+Poonen's criterion and the later local tests of Pulaj and Wood
+\cite{poonen,pulaj} ask when a prescribed support itself supplies a
+half-frequent point in every extension. Ellis, Ivan and Leader
+\cite{eil} construct families in which the elements of a smallest set
+have low frequency. These results address the marked points.
+Theorem~\ref{lift} allows a separate choice of template to control
+all unmarked points. The operation of adjoining a rare top row is
+already present in \cite{peng}; the semilattice and block operations
+in \cite{polymath1,polymath2} also precede this work.
+Astronage \cite[\S7.2]{astronage} realizes any rational law of
+union-closed support exactly by uniform sampling from a union-closed
+lift. A private chain gives each visible row its prescribed multiplicity.
+Its conditional entropy estimate allows high unconditional frequencies:
+with rows $\varnothing,\{u\}$ of multiplicities $2,1$, the private
+point for $\varnothing$ occurs in two of the three lifts.
+Theorem~\ref{lift} controls those frequencies using an independent template.
+
+Our earlier paper \cite{zeta1} uses disjoint blocks to transport a
+hypothetical counterexample into a family with a prescribed triple.
+For the numerical infimum alone approximate conservation would suffice.
+For example, in the proof of Lemma~\ref{gadget}, choosing $t$ minimal
+and retaining all of $W$ makes the ratio of high to low sizes lie in
+$[1,1+2/M)$. In a fixed skeleton with $k$ exterior points the relative
+row weights then lie between $1$ and $(1+2/M)^k$. They become uniform
+as $M$ grows. Exact trimming proves a finite statement about every
+marked joint event and every fibre. This simultaneous preservation
+and the control of all external frequencies are the contributions we
+submit for independent scrutiny. These results leave the value of
+$\uc$ open and do not solve Frankl's conjecture.
+
+\paragraph{Verification and contributions.}
+The accompanying Lean~4 sources verify the finite set-family assertions
+and the infimum formulas using Mathlib. The theorem map and clean-build
+log identify the kernel declarations. Families are represented by
+finite sets of finite subsets of $\mathbb N$; any instance on finite
+labels admits an injective relabelling retaining the marked labels
+in both families. Proof development, formalization, computational
+checks, and manuscript preparation were carried out primarily by AI.
+The human project initiator organized the research and is responsible
+for release decisions. The initiator has not reviewed all mathematical
+proofs. This manuscript has not undergone formal human peer review.
+
+\begin{thebibliography}{9}
+\bibitem{poonen} B. Poonen, Union-closed families, \emph{J. Combin. Theory
+Ser. A} 59 (1992), 253--268. \href{https://doi.org/10.1016/0097-3165(92)90068-6}{doi:10.1016/0097-3165(92)90068-6}.
+\bibitem{pulaj} J. Pulaj and K. Wood, Local configurations in union-closed
+families. \href{https://arxiv.org/abs/2301.01331}{arXiv:2301.01331v2}.
+\bibitem{eil} D. Ellis, M.-R. Ivan and I. Leader, Small sets in union-closed
+families. \href{https://arxiv.org/abs/2201.11484}{arXiv:2201.11484}.
+\bibitem{polymath1} W. T. Gowers and T. Fritz, Comments of 4 and
+5 February 2016 in \emph{FUNC1}. \href{https://gowers.wordpress.com/2016/01/29/func1-strengthenings-variants-potential-counterexamples/}{Original discussion}.
+\bibitem{polymath2} T. Fritz, Comment of 12 February 2016 in \emph{FUNC2}.
+\href{https://gowers.wordpress.com/2016/02/08/func2-more-examples/}{Original discussion}.
+\bibitem{peng} X. Peng, Frequent elements in union-closed families via
+random prefixes and coupled unions, 2026.
+\href{https://hexagonmath.org/2612.00255v1}{Hexagon 2612.00255v1}.
+\bibitem{astronage} A. Astronage, A strict 38.50905 percent frequency
+bound for union-closed families, 2026, \S7.2.
+\href{https://hexagonmath.org/2612.00374v1}{Hexagon 2612.00374v1}.
+\bibitem{zeta1} Project Zeta, Strict abundance at equality in a local
+bound for union-closed families, v1.0.0, 2026.
+\href{https://github.com/ZetaAstra/frankl-strict-abundance/releases/tag/v1.0.0}{Versioned release}.
+\end{thebibliography}
+\end{document}

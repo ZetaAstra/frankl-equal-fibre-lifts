@@ -1,0 +1,4 @@
+sparse OR H=[0, 1], s=1, t=2, W=5, each layer=4, lifted N=20
+sparse OR H=[0, 1, 3], s=1, t=3, W=37, each layer=27, lifted N=135
+sparse OR H=[0, 1], s=2, t=4, W=369, each layer=256, lifted N=1280
+sparse OR H=[0, 1, 2, 3], s=1, t=4, W=369, each layer=256, lifted N=1280

@@ -1,0 +1,20 @@
+# Theorem map and verification scope
+
+The formal universe is `Finset (Finset Nat)`. Finite labels may be injectively renamed into Nat with one common naming of all marked coordinates. Empty rows, repeated incidence columns, unused marked labels, arbitrary finite exterior sets, and unattained infima are allowed. UC is binary union closure together with nonempty support. Admissibility means inclusion of the prescribed sets as actual members.
+
+| Paper assertion | Top-level Lean declaration or fields |
+|---|---|
+| Theorem 1.1, unrestricted finite lift | `Zeta.Configuration.equal_fibre_lift` in [ConfigurationLift](lean/ConfigurationLift.lean). Its conclusion is the existence of a [BlockLift](lean/GadgetInterface.lean), with a common positive integer fibre size, preservation of unions on rows, preservation of the marked restriction, exact membership equivalence on all subsets of U, and the pointwise exterior count bound. |
+| Surjectivity, nonempty output support, exact probability for every trace event | `BlockLift.surjective_on_rows`, `BlockLift.uc_rows`, `BlockLift.trace_probability` in [LiftConsequences](lean/LiftConsequences.lean). |
+| Lemma 2.1, balanced encoding for an arbitrary template | `Zeta.Sparse.balanced_gadget` in [SparseGadget](lean/SparseGadget.lean) uses the [parameter choice](lean/GadgetParameters.lean), [upper trimming](lean/UpperTrim.lean) and [relabeling](lean/RelabelGadget.lean). The formal proof chooses parameters with extra slack. The paper gives a shorter independent count proving the same frequency bound. |
+| Combining all exterior coordinates and retaining pure members | `Zeta.Configuration.assemble` in [BlockSubstitution](lean/BlockSubstitution.lean). The code uses disjoint tags above the marked labels; their numeric values are irrelevant to frequencies. |
+| Theorem 3.1, prescribed configuration | `Zeta.Configuration.configuration_inf` in [ConfigurationLift](lean/ConfigurationLift.lean). The older auxiliary [reduction](lean/ConfigurationReduction.lean) takes a finite lift as a hypothesis; the final theorem discharges it. |
+| Corollary 3.2, a given realizable marked law and all pure members | `Zeta.Configuration.realizable_trace_inf` in [TraceOptimum](lean/TraceOptimum.lean). The supremum over empty marked labels is zero. |
+
+The [clean-build and axiom transcript](verification/lean.log) identifies the exact Lean version, seven locked package revisions, Mathlib revision, individual source digests, compiler output, and kernel replay result. The verifier uses an empty project build directory, with the external Lean and Mathlib dependencies preinstalled. Explicit final `#print axioms` declarations supplement a check of transitive dependencies. The permitted foundational axioms are `propext`, `Classical.choice`, and `Quot.sound`. The documentation in [README](README.md) describes independent reproduction. The [finite cases](verification/examples.log) test four specific template/parameter choices, including every union and the decoder on those output rows. The [PDF check](verification/pdf.txt) compares two builds of the TeX sources. Formal checking establishes statements for the encoded definitions; priority and publication suitability are reported in the separate reviews.
+
+## Candidate build result
+
+The recorded full run compiled all 10 project modules without warnings, checked the transitive axiom sets of 145 theorem declarations, and replayed 203 safe declarations in a fresh kernel environment over the pinned imports. The compiler also created 271 internal runtime declarations that are unsafe or partial. They are outside the proof replay. The verifier checks the safe declarations without adding those wrappers to the replay environment. The final theorems report exactly the three permitted axioms. These are local results; the proposed hosted workflow has not been run.
+
+The non-author [statement audit](STATEMENT-AUDIT.md) separately checks the lifting theorem and configuration formula. The author of the optional fixed-trace module reports its own direct run.

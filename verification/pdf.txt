@@ -1,0 +1,6 @@
+pdfLaTeX (TeX Live 2026), two passes in each directory.
+SOURCE_DATE_EPOCH=1796515200; FORCE_SOURCE_DATE=1.
+Clean source-only build matches the first build byte for byte.
+SHA256: F0464DEE47E8463596AA47518FF19B31A5FDB65720D8320A727B06E2F5DDCA75
+Pages:           4
+Page size:       612 x 792 pts (letter)

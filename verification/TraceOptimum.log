@@ -1,0 +1,6 @@
+Lean (version 4.12.0, x86_64-w64-windows-gnu, commit dc2533473114, Release)
+Mathlib pin recorded by the project verification driver: 809c3fb3b5c8f5d7dace56e200b426187516535a
+TraceOptimum.lean SHA256 AD0781551AA137951337A063A5EE4DACB90BAC646342F6D84431F5C98A7E504F
+& ./zeta-paper-2-candidate/check_module.ps1 TraceOptimum
+'Zeta.Configuration.realizable_trace_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

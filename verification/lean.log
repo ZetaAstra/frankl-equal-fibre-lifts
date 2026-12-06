@@ -1,0 +1,214 @@
+Lean (version 4.12.0, x86_64-w64-windows-gnu, commit dc2533473114, Release)
+Lean commit dc2533473114eb8656439ff2b9335209784aa640
+Mathlib commit 809c3fb3b5c8f5d7dace56e200b426187516535a
+batteries commit 4756e0fc48acce0cc808df0ad149de5973240df6
+Qq commit 2c8ae451ce9ffc83554322b14437159c1a9703f9
+aesop commit 28fa80508edc97d96ed6342c9a771a67189e0baa
+proofwidgets commit eb08eee94098fe530ccd6d8751a86fe405473d4c
+Cli commit 2cf1030dc2ae6b3632c84a09350b675ef3e347d0
+importGraph commit e285a7ade149c551c17a4b24f127e1ef782e4bb1
+LeanSearchClient commit 2ba60fa2c384a94735454db11a2d523612eaabff
+Fresh temporary source directory. All project modules use --trust=0.
+
+ConfigurationReduction.lean SHA256 ce39d836ca55623dfcf6df8a0cc78dab7380b8ccdcfa549670ae305cee437739
+'Zeta.Configuration.peak_le_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta.Configuration.powerset_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta.Configuration.configuration_inf_of_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+UpperTrim.lean SHA256 5b4b74ca3f70dcefe54c24a6fe78d7027aedb92b4f8b5fd0fdf8129381fad9e9
+'Zeta.UpperTrim.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta.UpperTrim.absorbing_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+GadgetInterface.lean SHA256 804c823c9cc10358d84426e54d4bb114cb6b2d9b3b3f18839ce239d65932523b
+exit 0
+
+GadgetParameters.lean SHA256 e7b69c7cc2fdf261c455ae01939c2422c3176836dfa929af144462dbb0dfc8c9
+'Zeta.Configuration.choose_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+RelabelGadget.lean SHA256 102dce127210614a8075cf76bbfdca9898bc3092508a55694b00cfb9f4e1763e
+'Zeta.Configuration.BalancedLayers.toNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+BlockSubstitution.lean SHA256 7ad854119e453ca50f60723b12206a7514bf4e910947448e371dd5d5c708fe63
+'Zeta.Configuration.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+LiftConsequences.lean SHA256 8c2791f84d2483f41fc12eb3e91d6e20d98d9eb589c686522fe5567795e14a93
+'Zeta.Configuration.BlockLift.event_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta.Configuration.BlockLift.trace_event_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta.Configuration.BlockLift.surjective_on_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta.Configuration.BlockLift.uc_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta.Configuration.BlockLift.trace_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta.Configuration.BlockLift.admissible_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+SparseGadget.lean SHA256 1a898d4c08327e56b8b3be83494da8f803a512f8c95783a104bbd1e7653c68f8
+'Zeta.Sparse.box_occ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta.Sparse.marked_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta.Sparse.marked_count_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta.Sparse.trim_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta.Sparse.balanced_gadget' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+ConfigurationLift.lean SHA256 43340580c8e11f1aebb567c65db02247b65e5f756c035b93b6f70eadd22c6e51
+'Zeta.Configuration.equal_fibre_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta.Configuration.configuration_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+TraceOptimum.lean SHA256 ad0781551aa137951337a063a5ee4dacb90bac646342f6d84431f5c98a7e504f
+'Zeta.Configuration.realizable_trace_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+Auditing all project theorems and replaying all safe project declarations over pinned dependencies.
+AUDIT Zeta.Configuration.peak_le_global [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.peak_nonneg [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.powerset_admissible [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.configuration_inf_of_lift [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockLift.into [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockLift.union_decode [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BalancedLayers.empty_low [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BalancedLayers.high_bound [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BlockLift.mult_pos [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockLift.mk.injEq [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BalancedLayers.low_bound [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BlockLift.trace [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockLift.pure [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockLift.mk.inj [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BalancedLayers.balance [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BlockLift.closed [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BalancedLayers.mk.inj [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BalancedLayers.low_union [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BalancedLayers.mk.sizeOf_spec [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BalancedLayers.disjoint [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BalancedLayers.mk.injEq [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BalancedLayers.high_union [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BlockLift.fiber [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockLift.outside [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockLift.mk.sizeOf_spec [propext, Quot.sound, Classical.choice]
+AUDIT BlockSubstitution._auxLemma.8 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockEncoding.pack.eq_1 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockEncoding.mem_pack [propext, Quot.sound, Classical.choice]
+AUDIT BlockSubstitution._auxLemma.2 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.assemble.proof_10 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockEncoding.read_fiber [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BlockEncoding.tag_out [propext, Quot.sound]
+AUDIT Zeta.Configuration.BlockEncoding.pack_injective [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockEncoding.read_pack [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BlockEncoding.layer.eq_1 [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BlockEncoding.covered [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockEncoding.read_tag [propext, Quot.sound, Classical.choice]
+AUDIT BlockSubstitution._auxLemma.6 [propext, Quot.sound]
+AUDIT Zeta.Configuration.BlockEncoding.card_layer [propext, Classical.choice, Quot.sound]
+AUDIT BlockSubstitution._auxLemma.5 [propext, Quot.sound]
+AUDIT Zeta.Configuration.assemble.proof_3 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.assemble.proof_6 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockEncoding.read.eq_1 [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.assemble.proof_1 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.assemble.proof_9 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockEncoding.read_local [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.assemble.proof_2 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockEncoding.product_event [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.assemble.proof_8 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockEncoding.tag.eq_1 [propext, Quot.sound]
+AUDIT BlockSubstitution._auxLemma.4 [propext, Quot.sound]
+AUDIT BlockSubstitution._auxLemma.7 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockEncoding.fiberRows.eq_1 [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BlockEncoding.tag_inj [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockEncoding.fiber_card [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BlockEncoding.pack_union [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.assemble.proof_5 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockEncoding.fiber_bound [propext, Classical.choice, Quot.sound]
+AUDIT BlockSubstitution._auxLemma.1 [propext]
+AUDIT Zeta.Configuration.assemble.proof_7 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockEncoding.layer_union [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BlockEncoding.assignments.eq_1 [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BlockEncoding.union_fiber [propext, Classical.choice, Quot.sound]
+AUDIT BlockSubstitution._auxLemma.3 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.assemble.proof_4 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockLift.row_card [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockLift.admissible_peak [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockLift.surjective_on_rows [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockLift.uc_rows [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockLift.trace_event_card [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockLift.event_card [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockLift.marked_count [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BlockLift.trace_probability [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.UpperTrim.UpperIn.eq_1 [propext, Quot.sound]
+AUDIT Zeta.UpperTrim.trim [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.UpperTrim.absorbing_layer [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.BalancedLayers.toNat.proof_6 [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BalancedLayers.toNat.proof_5 [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BalancedLayers.toNat.proof_1 [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BalancedLayers.toNat.proof_2 [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BalancedLayers.toNat.proof_8 [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BalancedLayers.toNat.proof_4 [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BalancedLayers.toNat.proof_7 [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.BalancedLayers.toNat.proof_3 [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Configuration.choose_parameters [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Sparse.balanced_gadget [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.box.eq_1 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.enlarged.eq_1 [propext, Quot.sound, Classical.choice]
+AUDIT SparseGadget._auxLemma.4 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.ordinary.eq_1 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.marked_upper [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.no_marker_iff [propext, Quot.sound, Classical.choice]
+AUDIT SparseGadget._auxLemma.2 [propext, Quot.sound, Classical.choice]
+AUDIT SparseGadget._auxLemma.8 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.marked_count_arithmetic [propext, Classical.choice, Quot.sound]
+AUDIT Zeta.Sparse.box_empty [propext, Quot.sound, Classical.choice]
+AUDIT SparseGadget._auxLemma.5 [propext, Quot.sound]
+AUDIT Zeta.Sparse.none_plain [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.box_occ [propext, Quot.sound, Classical.choice]
+AUDIT SparseGadget._auxLemma.3 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.mem_plain [propext, Quot.sound, Classical.choice]
+AUDIT SparseGadget._auxLemma.6 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.trim_layers [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.box_closed [propext, Quot.sound, Classical.choice]
+AUDIT SparseGadget._auxLemma.9 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.plain_injective [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.none_ordinary [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.box_bound [propext, Quot.sound, Classical.choice]
+AUDIT SparseGadget._auxLemma.12 [propext, Quot.sound]
+AUDIT Zeta.Sparse.mem_pack [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.enlarged_occ_le [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.star_not_ordinary [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.template_occ [propext, Quot.sound, Classical.choice]
+AUDIT SparseGadget._auxLemma.1 [propext, Quot.sound, Classical.choice]
+AUDIT SparseGadget._auxLemma.11 [propext, Quot.sound]
+AUDIT Zeta.Sparse.ordinary_closed [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.enlarged_card [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.pack.eq_1 [propext, Quot.sound, Classical.choice]
+AUDIT SparseGadget._auxLemma.13 [propext, Quot.sound]
+AUDIT SparseGadget._auxLemma.7 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.ordinary_empty [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.box_card [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.box_mono [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.ordinary_le_top [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.pack_injective [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.occ_disjoint_le [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.ordinary_occ_none [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.occ.eq_1 [propext, Quot.sound]
+AUDIT Zeta.Sparse.plain.eq_1 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.ordinary_occ [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.ordinary_card [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.mem_box [propext, Quot.sound, Classical.choice]
+AUDIT SparseGadget._auxLemma.10 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Sparse.enlarged_closed [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.configuration_inf [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.equal_fibre_lift [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.realizable_trace_inf [propext, Quot.sound, Classical.choice]
+AUDIT _private.TraceOptimum.0.Zeta.Configuration.real_card_pos [propext, Quot.sound, Classical.choice]
+AUDIT _private.TraceOptimum.0.Zeta.Configuration.lift_peak [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.markedProbability.eq_1 [propext, Quot.sound, Classical.choice]
+AUDIT _private.TraceOptimum.0.Zeta.Configuration.occurrenceProbability.eq_1 [propext, Quot.sound, Classical.choice]
+AUDIT Zeta.Configuration.peak.eq_1 [propext, Quot.sound, Classical.choice]
+AUDIT _private.TraceOptimum.0.Zeta.Configuration.point_le_peak [propext, Quot.sound, Classical.choice]
+AUDIT _private.TraceOptimum.0.Zeta.Configuration.peak_le_of_points [propext, Quot.sound, Classical.choice]
+AUDIT _private.TraceOptimum.0.Zeta.Configuration.point_event [propext, Quot.sound, Classical.choice]
+Generated runtime declarations (internal unsafe or partial names) outside the kernel replay: 271
+KERNEL REPLAY 203 declarations from 10 modules
+exit 0
+PASS. 10 modules compiled, 145 theorem axiom reports.

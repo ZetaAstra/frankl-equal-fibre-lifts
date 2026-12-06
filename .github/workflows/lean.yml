@@ -1,0 +1,40 @@
+name: Verify the equal-fibre construction
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Verify release file hashes and finite examples
+        run: |
+          sha256sum --strict --check SHA256SUMS.txt
+          python3 -IB checks/check_examples.py
+
+      - name: Install Lean 4.12.0 from the pinned release
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fLsS --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.12.0/lean-4.12.0-linux.tar.zst
+          echo '2659fc3bfb3955c118e727346c4d894799c69cfbbc2238f6d625fd4f5ad2d929  lean.tar.zst' | sha256sum --strict --check -
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.12.0-linux/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch the locked Mathlib dependencies and compiled library imports
+        working-directory: ${{ runner.temp }}
+        run: |
+          git clone --depth 1 --branch v4.12.0 https://github.com/leanprover-community/mathlib4.git mathlib
+          cd mathlib
+          test "$(git rev-parse HEAD)" = 809c3fb3b5c8f5d7dace56e200b426187516535a
+          lake exe cache get Mathlib/Analysis/SpecialFunctions/Pow/Real.lean Mathlib/Tactic/Linarith.lean Mathlib/Data/Fintype/BigOperators.lean Mathlib/Data/Nat/Pairing.lean Mathlib/Data/Finset/Lattice.lean Mathlib/Data/Finset/Card.lean
+
+      - name: Recompile the project and replay its declarations
+        run: python3 -IB checks/verify.py --mathlib "$RUNNER_TEMP/mathlib" --log "$RUNNER_TEMP/lean.log"
+
